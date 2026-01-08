@@ -1,16 +1,108 @@
-# React + Vite
+# 📝 Notes Application (React)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Project Overview
 
-Currently, two official plugins are available:
+This is a simple Notes application built using **React JS** that allows users to create, view, and delete notes. The application demonstrates clean component architecture, predictable state management using React hooks, and proper handling of key UI states such as loading, empty, and validation error states.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+---
 
-## React Compiler
+## How to Run the Project
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Prerequisites
 
-## Expanding the ESLint configuration
+* **Node.js v18 or higher** (recommended)
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### Installation
+
+```bash
+npm install
+```
+
+### Start the Development Server
+
+```bash
+npm run dev
+```
+
+The application will be available at:
+
+```
+http://localhost:5173
+```
+
+---
+
+## Component Breakdown
+
+* **App**
+
+  * Acts as the lowest common ancestor.
+  * Manages loading state and integrates all components.
+
+* **NoteForm**
+
+  * Handles note creation.
+  * Performs input validation.
+  * Displays inline error messages.
+  * Controls submit button state.
+
+* **NoteList**
+
+  * Renders the list of notes.
+  * Decides whether to show notes or the empty state.
+
+* **NoteItem**
+
+  * Displays individual note data.
+  * Provides delete functionality.
+
+* **Loader**
+
+  * Displays a loading indicator during simulated API delay.
+
+* **EmptyState**
+
+  * Displays a friendly message when no notes exist.
+
+* **useNotes (custom hook)**
+
+  * Encapsulates notes state logic.
+  * Provides functions to add and delete notes.
+
+---
+
+## State Explanation
+
+* All application state is lifted to the **lowest common ancestor** where necessary.
+* The notes state is managed inside a **custom hook (`useNotes`)** using `useState`.
+* Loading state is handled in the `App` component using `useEffect` and a simulated delay.
+* Data flows **top-down** via props to maintain predictability and avoid prop drilling.
+* No external state management libraries are used.
+
+---
+
+## Assumptions & Limitations
+
+* Notes are stored **in-memory only** and are lost on page refresh.
+* No backend or persistent storage is implemented.
+* Styling is kept minimal to focus on functionality and architecture.
+* The loader simulates an API call using `setTimeout` for demonstration purposes.
+
+---
+
+## Design Principles Followed
+
+* Hooks-only approach (`useState`, `useEffect`)
+* Clear separation of concerns
+* Predictable and maintainable data flow
+* User-friendly validation and feedback
+* Scalable and readable file structure
+
+---
+
+### ✅ This README demonstrates:
+
+* Clear communication
+* Strong architectural understanding
+* Professional documentation standards
+

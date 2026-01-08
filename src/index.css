@@ -1,0 +1,127 @@
+* {
+  box-sizing: border-box;
+  font-family: "JetBrains Mono", monospace;
+}
+
+body {
+  background: #f6f7ff;
+  padding: 20px;
+}
+
+.container {
+  max-width: 600px;
+  margin: 0 auto;
+}
+.note-list {
+      background: rgb(236, 255, 255);
+    padding:20px 10px;
+    border: 1px solid #ddd;
+     box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+    border-radius: 10px;
+}
+.note-form {
+  background: rgb(236, 255, 255);
+  padding: 16px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+  border: 1px solid #ddd;
+}
+.note-item {
+  display: flex;
+  justify-content: space-between; /* left + right */
+  align-items: center; /* keeps delete button aligned */
+  padding: 12px;
+  border: 1px solid #ccc;
+  margin-bottom: 12px;
+  border-radius: 6px;
+  background: #ffffff;
+}
+
+/* Left column */
+.note-text {
+  display: flex;
+  flex-direction: column; /* title above description */
+  flex: 1; /* take full left area */
+  width: 50%;
+}
+
+.note-text h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.note-text p {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: #555;
+}
+
+/* Right column delete button */
+.delete-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  justify-content: flex-end;
+  display: flex;
+  width: 50%;
+  font-size: 22px;
+  padding-left: 15px;
+}
+
+.delete-btn:hover svg {
+  stroke: #cc0000; /* darker red on hover */
+  transform: scale(1.1);
+  transition: 0.2s ease;
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  margin-top: 5px;
+  margin-bottom: 10px;
+}
+
+button {
+  padding: 10px;
+  width: 100%;
+  background: #000000;
+  cursor: pointer;
+  color: white;
+}
+
+button:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+
+.error {
+  color: red;
+  font-size: 14px;
+}
+
+.empty,
+.loader {
+  text-align: center;
+  color: #666;
+}
+.empty {
+  font-size: 18px;
+}
+.loader {
+  font-size: 24px;
+}
+.error {
+  color: #b00000;
+  background: #ffecec;
+  padding: 6px 10px;
+  border-left: 3px solid #b00000;
+  margin: 5px 0 10px 0;
+  font-size: 14px;
+  border-radius: 4px;
+}

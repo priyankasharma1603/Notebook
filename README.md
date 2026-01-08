@@ -6,6 +6,8 @@ This is a simple Notes application built using **React JS** that allows users to
 
 ---
 
+Live URL :https://notebook-pearl.vercel.app/
+
 ## How to Run the Project
 
 ### Prerequisites
